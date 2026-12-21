@@ -2,17 +2,17 @@
 
 (() => {
     const storageKey = "robgear-language";
-    const sourceLang = document.documentElement.lang === "ru" ? "ru" : "en";
+    const defaultLanguage = "ru";
     const originalText = new WeakMap();
     const originalAttributes = new WeakMap();
     const dynamicText = new Map();
     const attributes = ["aria-label", "title", "placeholder", "content", "alt"];
-    let current = sourceLang;
+    let current = defaultLanguage;
 
     function savedLanguage() {
         try {
             const saved = localStorage.getItem(storageKey);
-            return saved === "ru" || saved === "en" ? saved : "en";
+            return saved === "ru" || saved === "en" ? saved : defaultLanguage;
         } catch {
             return current;
         }
