@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="Verify email — RobGear">Подтверждение почты — RobGear</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/robgear.svg">
+    <link rel="stylesheet" href="/css/robgear.css?v=39">
+    <link rel="stylesheet" href="/css/robgear-account.css?v=29">
+    <link rel="stylesheet" href="/css/site-language.css?v=1">
+    <script src="/js/site-language.js?v=1" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/verify-registration.js?v=4" defer></script>
+</head>
+<body class="account-page">
+<header class="top">
+    <div class="shell account-top">
+        <a href="/" class="brand"><img src="/assets/robgear.svg" width="32" height="32" alt="">RobGear</a>
+        <select class="site-language" data-language-switch aria-label="Site language"><option value="en">EN</option><option value="ru">RU</option></select>
+    </div>
+</header>
+<main class="shell account-layout recovery-layout">
+    <section class="account-card" aria-labelledby="verification-title">
+        <h1 id="verification-title" data-en="Verify your email">Подтвердите почту</h1>
+        <p id="verification-message" role="status" data-en="Enter the six-digit code from the RobGear email. The code is valid for 15 minutes.">Введите шестизначный код из письма RobGear. Код действует 15 минут.</p>
+        <form id="verification-form">
+            <label><span data-en="Code from the email">Код из письма</span>
+                <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+            </label>
+            <button type="submit" class="account-action account-action-primary account-submit" data-en="Verify">Подтвердить</button>
+            <a class="account-help" href="/login.html?mode=register" data-en="Restart registration">Начать регистрацию заново</a>
+        </form>
+        <a id="verification-register" class="account-help" href="/login.html?mode=register" hidden data-en="Go to registration">Перейти к регистрации</a>
+    </section>
+</main>
+</body>
+</html>

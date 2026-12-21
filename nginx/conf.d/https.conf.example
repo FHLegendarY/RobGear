@@ -1,0 +1,48 @@
+# To enable HTTPS:
+#   1. Disable http.conf: mv conf.d/http.conf conf.d/http.conf.disabled
+#   2. Copy this file:    cp conf.d/https.conf.example conf.d/https.conf
+#   3. Put certs in /etc/nginx/ssl/fullchain.pem and /etc/nginx/ssl/privkey.pem
+#   4. Replace server_name with your domain
+#   5. Rebuild nginx container: docker compose restart nginx
+
+server {
+    listen 80;
+    server_name example.com;
+
+    location /.well-known/acme-challenge/ {
+        root /usr/share/nginx/html;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name example.com;
+
+    include /etc/nginx/snippets/ssl.conf;
+
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location /api/ {
+        include /etc/nginx/snippets/proxy_api.conf;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location ~* \.(css|js|png|jpg|jpeg|gif|ico|svg)$ {
+        expires 1h;
+        access_log off;
+        try_files $uri =404;
+    }
+}

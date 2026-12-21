@@ -1,0 +1,43 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+
+# Env and local secrets
+.env
+*.env.local
+
+# DB migrations backups
+*.sql.bak
+
+# Storage (but keep .gitkeep)
+storage/**/*
+!storage/.gitkeep
+!storage/installers/.gitkeep
+
+# SSL (keep folder + README)
+nginx/ssl/*
+!nginx/ssl/.gitkeep
+!nginx/ssl/README.md
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+.env.*
+!.env.example
+!.env.prod.example
+*.key
+*.pfx
+*.p12
+
+# Release artifacts are attached separately to GitHub Releases.
+/frontend/downloads/
+*.zip
+*.7z
+*.exe

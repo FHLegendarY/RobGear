@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf1de">
+  <meta name="description" data-content-ru="Возможности RobGear для ROB RUN: прицел, цветокоррекция, здоровье и броня, таймеры и другие настройки." content="Explore RobGear for ROB RUN: crosshair settings, color correction, health and armor, timer overlays, and more.">
+  <title data-ru="RobGear — Настрой игру под себя">RobGear — Build your RobRun</title>
+  <link rel="icon" type="image/svg+xml" href="assets/robgear.svg">
+  <link rel="stylesheet" href="/css/robgear.css?v=40">
+    <link rel="stylesheet" href="/css/site-language.css?v=1">
+    <script src="/js/site-language.js?v=1" defer></script>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/common.js?v=5" defer></script>
+  <script src="/js/robgear.js?v=8" defer></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main" data-ru="К содержимому">Skip to content</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#home"><img src="assets/robgear.svg" width="32" height="32" alt="">RobGear</a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu · Home">
+        <span class="nav-current">Home</span><span aria-hidden="true">≡</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#home" data-ru="Главная" aria-current="location">Home</a>
+        <a href="#feature-track" data-ru="Возможности">Features</a>
+        <a href="#subscription" data-ru="Подписка">Subscription</a>
+        <a href="#faq" data-ru="Частые вопросы">FAQ</a>
+      </nav>
+      <label class="locale">
+        <span class="sr-only" data-ru="Язык сайта">Site language</span>
+        <select id="language" data-language-switch>
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+        </select>
+      </label>
+      <nav class="header-account" aria-label="SoftwareHub" data-aria-label-ru="Аккаунт RobGear">
+        <a class="account-action" href="/admin.html" id="nav-admin" data-ru="Админка" style="display:none">Admin</a>
+        <a class="account-action" href="/login.html" id="nav-login" data-ru="Войти">Log in</a>
+        <a class="account-action account-action-primary" href="/login.html?mode=register" id="nav-register" data-ru="Регистрация">Register</a>
+        <a class="account-action account-action-primary header-profile" href="/profile.html" id="nav-profile" hidden>
+          <span class="header-profile-icon" aria-hidden="true"></span>
+          <span class="header-profile-name" id="nav-user"></span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>RobGear</span><span data-ru="Настрой игру под себя">Build your RobRun</span></h1>
+          <div class="download-cta" id="download" tabindex="-1">
+            <div class="download-actions">
+              <a class="primary" href="https://github.com/FHLegendarY/RobGear/releases" aria-describedby="download-details">
+                <span class="windows-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span data-ru="Релизы для Windows">Windows releases</span><span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <p class="download-note" data-ru="Публичная сборка пока не опубликована.">The public build is not available yet.</p>
+            <p id="download-details" data-ru="Windows 10 / 11 x64">Windows 10 / 11 x64</p>
+            <nav class="hero-socials" aria-label="Social media" data-aria-label-ru="Социальные сети">
+        <a href="https://t.me/RobGear"><img class="social-icon" src="/assets/telegram.svg" alt="" width="21" height="21">Telegram</a>
+        <a href="https://www.instagram.com/robgear.shop?bqrl=b2phOGgxb3hqYWNo&amp;utm_source=qr"><img class="social-icon" src="/assets/instagram.png" alt="" width="21" height="21">Instagram</a>
+      </nav>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="art-orbit orbit-outer"></div>
+          <div class="art-orbit orbit-inner"></div>
+          <div class="art-tick tick-top"></div><div class="art-tick tick-bottom"></div>
+          <div class="art-shadow"></div>
+          <div class="art-tile">
+            <span class="tile-bolt tile-bolt-a"></span><span class="tile-bolt tile-bolt-b"></span>
+            <span class="tile-bolt tile-bolt-c"></span><span class="tile-bolt tile-bolt-d"></span>
+            <img src="assets/robgear.svg" alt="" width="216" height="216" fetchpriority="high">
+          </div>
+          <div class="art-marker art-marker-a"></div><div class="art-marker art-marker-b"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features shell" id="feature-track" aria-labelledby="features-title" tabindex="-1">
+      <h2 id="features-title" data-ru="Возможности">Features</h2>
+      <ul class="feature-grid" role="list">
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#crosshair"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="Прицел">Crosshair</h3><p data-ru="Настройка прицела под себя.">Customize your crosshair.</p></div>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#screen"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="Цветокоррекция">Color correction</h3><p data-ru="Настройка цветопередачи в игре.">Adjust in-game colors.</p></div>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#effects"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="HP в центре">Centered HP</h3><p data-ru="Отображение здоровья и брони на экране.">Display health and armor on screen.</p></div>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#screen"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="Разрешение">Resolution</h3><p data-ru="Настройка разрешения экрана.">Adjust your screen resolution.</p></div>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#timer"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="Таймеры">Timers</h3><p data-ru="Отсчёт времени до игровых событий.">Track time until in-game events.</p></div>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#binds"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="Бинды и зум">Binds &amp; zoom</h3><p data-ru="Настройка горячих клавиш и приближения.">Customize shortcuts and zoom.</p></div>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#collections"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="Коллекции">Collections</h3><p data-ru="Отслеживание прогресса по коллекциям.">Track your collection progress.</p></div>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#plantation"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="Плантация">Plantation</h3><p data-ru="Расчёт времени сбора и выручки.">Estimate harvest time and earnings.</p></div>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#map"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="Карта">Map</h3><p data-ru="Доступ к карте игры из RobGear.">Open the game map from RobGear.</p></div>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#statistics"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="Время в игре">Playtime</h3><p data-ru="Статистика времени в игре.">View your playtime statistics.</p></div>
+        </li>
+        <li class="feature-card">
+          <span class="feature-card-mark" aria-hidden="true"><svg class="feature-card-icon" viewBox="-1 -1 20 20" focusable="false"><use href="/assets/app-feature-icons.svg#home"></use></svg></span>
+          <div class="feature-card-copy"><h3 data-ru="Обновления">Updates</h3><p data-ru="Новости и обновления игры.">Read game news and updates.</p></div>
+        </li>
+      </ul>
+    </section>
+    <div class="info-grid shell">
+      <section class="info-panel subscription-panel" id="subscription" aria-labelledby="subscription-title" tabindex="-1">
+        <!-- USD display prices use the fixed rate of 87 RUB per USD. -->
+        <h2 id="subscription-title" data-ru="Подписка">Subscription</h2>
+        <ul class="subscription-plans" role="list">
+          <li class="subscription-plan">
+            <div class="subscription-plan-header">
+              <h3 data-ru="1 месяц">1 month</h3>
+            </div>
+            <p class="subscription-price"><span class="subscription-current-price" data-ru="356 ₽">$4.09</span></p>
+            <p class="subscription-term" data-ru="за 30 дней · ≈ 11,87 ₽ в день">for 30 days · ≈ $0.14 per day</p>
+            <ul class="subscription-benefits">
+              <li data-ru="Полный функционал приложения">Full app functionality</li>
+              <li data-ru="1 устройство">1 device</li>
+              <li data-ru="Доступ к новым версиям">Access to new versions</li>
+              <li data-ru="Поддержка в чате">Chat support</li>
+            </ul>
+            <button type="button" class="subscription-buy" data-ru="Купить" disabled aria-describedby="subscription-payment-status">Buy</button>
+          </li>
+          <li class="subscription-plan subscription-plan-featured">
+            <div class="subscription-plan-header">
+              <h3 data-ru="3 месяца">3 months</h3>
+              <span class="subscription-badge" data-ru="Популярный">Popular</span>
+            </div>
+            <p class="subscription-price"><span class="sr-only" data-ru="При оплате каждый месяц">When paying monthly</span> <s class="subscription-previous-price" data-ru="1 068 ₽">$12.28</s><span class="subscription-current-price" data-ru="756 ₽">$8.69</span></p>
+            <p class="subscription-term" data-ru="за 90 дней · ≈ 8,40 ₽ в день">for 90 days · ≈ $0.10 per day</p>
+            <ul class="subscription-benefits">
+              <li data-ru="Полный функционал приложения">Full app functionality</li>
+              <li data-ru="1 устройство">1 device</li>
+              <li data-ru="Доступ к новым версиям">Access to new versions</li>
+              <li data-ru="Поддержка в чате">Chat support</li>
+              <li data-ru="Экономия 312 ₽ по сравнению с тремя оплатами за месяц">Save $3.59 compared with three monthly payments</li>
+            </ul>
+            <button type="button" class="subscription-buy" data-ru="Купить" disabled aria-describedby="subscription-payment-status">Buy</button>
+          </li>
+          <li class="subscription-plan">
+            <div class="subscription-plan-header">
+              <h3 data-ru="6 месяцев">6 months</h3>
+            </div>
+            <p class="subscription-price"><span class="sr-only" data-ru="При оплате каждый месяц">When paying monthly</span> <s class="subscription-previous-price" data-ru="2 136 ₽">$24.55</s><span class="subscription-current-price" data-ru="999 ₽">$11.48</span></p>
+            <p class="subscription-term" data-ru="за 180 дней · ≈ 5,55 ₽ в день">for 180 days · ≈ $0.06 per day</p>
+            <ul class="subscription-benefits">
+              <li data-ru="Полный функционал приложения">Full app functionality</li>
+              <li data-ru="2 устройства">2 devices</li>
+              <li data-ru="Доступ к новым версиям">Access to new versions</li>
+              <li data-ru="Поддержка в чате">Chat support</li>
+              <li data-ru="Экономия 1 137 ₽ по сравнению с шестью оплатами за месяц">Save $13.07 compared with six monthly payments</li>
+            </ul>
+            <button type="button" class="subscription-buy" data-ru="Купить" disabled aria-describedby="subscription-payment-status">Buy</button>
+          </li>
+        </ul>
+        <p class="subscription-payment-status" id="subscription-payment-status" data-ru="Оплата пока недоступна.">Payment is currently unavailable.</p>
+      </section>
+      <section class="info-panel faq-panel" id="faq" aria-labelledby="faq-title" tabindex="-1">
+        <h2 id="faq-title" data-ru="Частые вопросы">FAQ</h2>
+        <details>
+          <summary data-ru="Как запустить RobGear?">How do I launch RobGear?</summary>
+          <p data-ru="Распакуй весь ZIP в отдельную папку и запусти RobGear.exe из неё.">Extract the full ZIP into a folder, then run RobGear.exe from that folder.</p>
+        </details>
+        <details>
+          <summary data-ru="Какие системные требования?">What are the system requirements?</summary>
+          <p data-ru="Windows 10 или 11 (x64) и .NET Framework 4.8 или новее в линейке 4.x. Для встроенной карты нужны интернет и Microsoft Edge WebView2 Runtime.">Windows 10 or 11 (x64) and .NET Framework 4.8 or a newer 4.x release. The built-in map requires an internet connection and the Microsoft Edge WebView2 Runtime.</p>
+        </details>
+        <details>
+          <summary data-ru="Почему я не вижу оверлей в игре?">Why can’t I see the overlay in-game?</summary>
+          <p data-ru="Попробуй оконный режим без рамки. В эксклюзивном полноэкранном режиме игры оверлей может быть скрыт.">Try borderless windowed mode. The game’s exclusive fullscreen mode can hide the overlay.</p>
+        </details>
+        <details>
+          <summary data-ru="Как открыть панель настроек в игре?">How do I open the panel in-game?</summary>
+          <p data-ru="По умолчанию клавиша Insert открывает и скрывает панель. Её можно поменять во вкладке «Бинды».">By default, Insert opens and closes the panel. You can change the key in Shortcuts.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <a class="brand" href="#home"><img src="assets/robgear.svg" width="28" height="28" alt="">RobGear</a>
+      <p data-ru="Сторонняя игровая панель для ROB RUN · Windows 10 / 11 x64">Independent game companion for ROB RUN · Windows 10 / 11 x64</p>
+      <a href="/privacy.html" data-ru="Политика конфиденциальности">Privacy policy</a>
+      <a href="/terms.html" data-ru="Пользовательское соглашение">User agreement</a>
+      <nav class="footer-socials" aria-label="Social media" data-aria-label-ru="Социальные сети">
+        <a href="https://t.me/RobGear"><img class="social-icon" src="/assets/telegram.svg" alt="" width="21" height="21">Telegram</a>
+        <a href="https://www.instagram.com/robgear.shop?bqrl=b2phOGgxb3hqYWNo&amp;utm_source=qr"><img class="social-icon" src="/assets/instagram.png" alt="" width="21" height="21">Instagram</a>
+      </nav>
+      <a href="#home" data-ru="Наверх">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

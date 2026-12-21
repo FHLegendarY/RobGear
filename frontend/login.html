@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-ru="Вход — RobGear">Log in — RobGear</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/robgear.svg">
+    <meta name="theme-color" content="#fbf1de">
+    <link rel="stylesheet" href="/css/robgear.css?v=2">
+    <link rel="stylesheet" href="/css/robgear-account.css?v=30">
+    <link rel="stylesheet" href="/css/site-language.css?v=1">
+    <script src="/js/site-language.js?v=1" defer></script>
+</head>
+<body class="account-page">
+<a class="skip" href="#main" data-ru="К содержимому">Skip to content</a>
+<header class="top">
+    <div class="shell account-top">
+        <a href="/" class="brand"><img src="/assets/robgear.svg" width="32" height="32" alt="">RobGear</a>
+        <select class="site-language" data-language-switch aria-label="Site language"><option value="en">EN</option><option value="ru">RU</option></select>
+    </div>
+</header>
+
+<main class="shell account-layout" id="main">
+    <section class="account-card" aria-label="Account" data-aria-label-ru="Аккаунт">
+        <nav class="account-modes" aria-label="Account action" data-aria-label-ru="Вход или регистрация">
+            <a href="/login.html" data-account-mode="login" aria-current="true" data-ru="Войти">Log in</a>
+            <a href="/login.html?mode=register" data-account-mode="register" data-ru="Регистрация">Register</a>
+        </nav>
+        <div class="account-forms">
+            <div class="account-form-panel is-active">
+                <h1 data-ru="Войти">Log in</h1>
+                <form id="login-form">
+                    <label><span data-ru="Электронная почта">Email</span>
+                        <input type="email" name="email" required autocomplete="username">
+                    </label>
+                    <label><span data-ru="Пароль">Password</span>
+                        <input type="password" name="password" required autocomplete="current-password">
+                    </label>
+                    <button class="account-action account-action-primary account-submit" type="submit" data-ru="Войти">Log in</button>
+                    <a class="account-help" href="/reset-password.html" data-ru="Забыли пароль?">Forgot your password?</a>
+                    <p class="account-error" role="alert"></p>
+                </form>
+            </div>
+            <div class="account-form-panel" inert>
+                <h1 data-ru="Создать аккаунт">Create an account</h1>
+                <form id="register-form">
+                    <label><span data-ru="Отображаемое имя">Display name</span>
+                        <input type="text" name="displayName" required maxlength="80" autocomplete="nickname">
+                    </label>
+                    <label><span data-ru="Электронная почта">Email</span>
+                        <input type="email" name="email" required autocomplete="username">
+                    </label>
+                    <label><span data-ru="Пароль">Password</span>
+                        <input type="password" name="password" required minlength="8" autocomplete="new-password">
+                    </label>
+                    <label><span data-ru="Повторите пароль">Confirm password</span>
+                        <input type="password" name="passwordConfirmation" required autocomplete="new-password">
+                    </label>
+                    <label class="account-consent">
+                        <input type="checkbox" name="acceptPrivacyPolicy" required>
+                        <svg class="account-consent-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                            <path d="M3.3 8.2 6.5 11.4 12.7 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span><span data-ru="Я согласен с">I agree to the</span> <a href="/privacy.html" target="_blank" rel="noopener" data-ru="политикой конфиденциальности">Privacy Policy</a>.</span>
+                    </label>
+                    <button class="account-action account-action-primary account-submit" type="submit" data-ru="Создать аккаунт">Create account</button>
+                    <p class="account-error" role="alert"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+    <div class="account-art" aria-hidden="true">
+        <div class="hero-art">
+          <div class="art-grid"></div>
+          <div class="art-orbit orbit-outer"></div>
+          <div class="art-orbit orbit-inner"></div>
+          <div class="art-tick tick-top"></div><div class="art-tick tick-bottom"></div>
+          <div class="art-shadow"></div>
+          <div class="art-tile">
+            <span class="tile-bolt tile-bolt-a"></span><span class="tile-bolt tile-bolt-b"></span>
+            <span class="tile-bolt tile-bolt-c"></span><span class="tile-bolt tile-bolt-d"></span>
+            <img src="/assets/robgear.svg" alt="" width="216" height="216" fetchpriority="high">
+          </div>
+          <div class="art-marker art-marker-a"></div><div class="art-marker art-marker-b"></div>
+        </div>
+    </div>
+</main>
+
+<script src="/js/api.js" defer></script>
+<script src="/js/auth.js?v=3" defer></script>
+<script src="/js/robgear-account.js?v=9" defer></script>
+</body>
+</html>

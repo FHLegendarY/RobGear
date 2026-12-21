@@ -1,0 +1,79 @@
+name: robgear-prod
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rental}
+      POSTGRES_USER: ${POSTGRES_USER:-rental}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.prod}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: src/RentalSoftware.Api/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-rental};Username=${POSTGRES_USER:-rental};Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.prod}"
+      Jwt__Secret: ${JWT_SECRET:?Set JWT_SECRET in .env.prod}
+      Jwt__Issuer: rental-software
+      Jwt__Audience: rental-software
+      Jwt__AccessTokenMinutes: "15"
+      Jwt__RefreshTokenDays: "7"
+      Admin__Email: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env.prod}
+      Admin__Password: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env.prod}
+      Cookie__Secure: "true"
+      Storage__Path: /app/storage/installers
+      PasswordReset__PublicBaseUrl: "https://${SITE_DOMAIN:?Set SITE_DOMAIN in .env.prod}"
+      PasswordReset__SmtpHost: ${SMTP_HOST:-smtp.gmail.com}
+      PasswordReset__SmtpPort: ${SMTP_PORT:-587}
+      PasswordReset__SmtpSecurity: ${SMTP_SECURITY:-StartTls}
+      PasswordReset__SmtpUser: ${SMTP_USER:?Set SMTP_USER in .env.prod}
+      PasswordReset__SmtpPassword: ${SMTP_PASSWORD:?Set SMTP_PASSWORD in .env.prod}
+      PasswordReset__From: ${SMTP_FROM:?Set SMTP_FROM in .env.prod}
+    volumes:
+      - app_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [web, database]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in .env.prod}
+    # Only the HTTPS edge is published; API 5000 and PostgreSQL 5432 stay internal.
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./frontend:/srv/robgear:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    networks: [web]
+
+networks:
+  web:
+  database:
+    internal: true
+
+volumes:
+  postgres_data:
+  app_storage:
+  caddy_data:
+  caddy_config:

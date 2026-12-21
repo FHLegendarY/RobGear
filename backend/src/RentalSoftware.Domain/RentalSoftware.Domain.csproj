@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>RentalSoftware.Domain</RootNamespace>
+    <AssemblyName>RentalSoftware.Domain</AssemblyName>
+  </PropertyGroup>
+</Project>

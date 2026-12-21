@@ -1,0 +1,15 @@
+# Build context: backend/
+# Exclude host build artifacts so Windows paths in obj/ don't leak into the image
+
+**/bin
+**/obj
+**/.vs
+**/.idea
+**/*.user
+**/*.suo
+**/.DS_Store
+**/Thumbs.db
+
+# VCS / editors
+.git
+.gitignore

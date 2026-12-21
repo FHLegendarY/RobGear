@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">
+  <title>RobGear</title>
+  <rect x=".5" y=".5" width="27" height="27" rx="6.58" fill="#fbf1de"/>
+  <path fill="#3f2a1e" fill-rule="evenodd" d="M7.7 6.6H16.1L19.5 9v4.2l-2.3 2 4.1 6.2h-4.4l-3.45-5.1h-2v5.1H7.7Z M11.45 9.95h3.6l1 .8v1.5l-1 .8h-3.6Z"/>
+</svg>

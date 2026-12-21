@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf1de">
+    <title data-en="Account — RobGear">Личный кабинет — RobGear</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/robgear.svg">
+    <link rel="stylesheet" href="/css/robgear.css?v=39">
+    <link rel="stylesheet" href="/css/robgear-profile.css?v=12">
+    <link rel="stylesheet" href="/css/site-language.css?v=1">
+    <script src="/js/site-language.js?v=1" defer></script>
+    <script src="/js/api.js" defer></script>
+    <script src="/js/auth.js?v=2" defer></script>
+    <script src="/js/profile.js?v=9" defer></script>
+</head>
+<body class="profile-page">
+<a class="skip" href="#main" data-en="Skip to content">К содержимому</a>
+<header class="top">
+    <div class="shell profile-top">
+        <a href="/" class="brand"><img src="/assets/robgear.svg" width="32" height="32" alt="">RobGear</a>
+        <div class="site-language-tools">
+            <select class="site-language" data-language-switch aria-label="Site language"><option value="en">EN</option><option value="ru">RU</option></select>
+            <a href="/" class="account-action profile-home" data-en="Home">На главную</a>
+        </div>
+    </div>
+</header>
+
+<main class="shell profile-main" id="main">
+    <h1 id="profile-title" data-en="Account">Личный кабинет</h1>
+    <p id="profile-status" role="status" data-en="Loading your account…">Загружаем данные аккаунта…</p>
+    <div class="profile-grid" id="profile-details" hidden>
+        <div class="profile-column">
+            <section class="profile-identity" aria-label="Ваш профиль" data-aria-label-en="Your profile">
+                <div>
+                    <h2 id="profile-name" data-en="Profile">Профиль</h2>
+                    <p class="profile-email" id="profile-email"></p>
+                </div>
+                <a class="account-action profile-logout" href="/login.html" id="nav-logout" data-en="Log out">Выйти из аккаунта</a>
+            </section>
+
+            <section class="profile-card profile-subscription" aria-labelledby="profile-subscription-title">
+                <h2 id="profile-subscription-title" data-en="Subscription">Подписка</h2>
+                <dl>
+                    <div>
+                        <dt data-en="Plan">Тариф</dt>
+                        <dd id="profile-subscription-plan" data-en="No active subscription">Нет активной подписки</dd>
+                    </div>
+                    <div>
+                        <dt id="profile-subscription-term" data-en="Valid until">Действует до</dt>
+                        <dd>
+                            <span id="profile-subscription-empty">—</span>
+                            <time id="profile-subscription-expiry" hidden></time>
+                        </dd>
+                    </div>
+                </dl>
+                <a class="account-action" href="/#subscription" data-en="View plans">Посмотреть тарифы</a>
+            </section>
+
+
+            <section class="profile-card profile-danger" aria-labelledby="danger-title">
+                <div>
+                    <h2 id="danger-title" data-en="Account deletion">Удаление аккаунта</h2>
+                    <p data-en="Account deletion is permanent.">Восстановить аккаунт после удаления нельзя.</p>
+                </div>
+                <button class="account-action profile-danger-trigger" id="open-delete-account" type="button" data-en="Delete account">Удалить аккаунт</button>
+            </section>
+        </div>
+
+        <div class="profile-column">
+            <section class="profile-card" aria-labelledby="personal-title">
+                <h2 id="personal-title" data-en="Personal information">Личные данные</h2>
+                <form id="display-name-form" class="profile-form" method="post">
+                    <label for="display-name" data-en="Display name">Отображаемое имя</label>
+                    <div class="profile-name-fields">
+                        <input id="display-name" name="displayName" autocomplete="nickname" required maxlength="80">
+                        <button class="account-action account-action-primary" type="submit" data-en="Save name">Сохранить имя</button>
+                    </div>
+                    <p id="display-name-message" role="status"></p>
+                </form>
+            </section>
+
+            <section class="profile-card" aria-labelledby="security-title">
+                <h2 id="security-title" data-en="Security">Безопасность</h2>
+                <details class="profile-security">
+                    <summary data-en="Change email">Изменить почту</summary>
+                    <form id="change-email-form" class="profile-form profile-password-form" method="post">
+                        <label><span data-en="New email">Новая почта</span>
+                            <input name="email" type="email" autocomplete="email" maxlength="320" required>
+                        </label>
+                        <label><span data-en="Current password">Текущий пароль</span>
+                            <input name="currentPassword" type="password" autocomplete="current-password" required>
+                        </label>
+                        <button class="account-action account-action-primary" type="submit" data-en="Save email">Сохранить почту</button>
+                        <p id="change-email-message" role="status"></p>
+                    </form>
+                </details>
+                <details class="profile-security">
+                    <summary data-en="Change password">Изменить пароль</summary>
+                    <form id="change-password-form" class="profile-form profile-password-form" method="post">
+                        <label><span data-en="Current password">Текущий пароль</span>
+                            <input name="currentPassword" type="password" autocomplete="current-password" required>
+                        </label>
+                        <label><span data-en="New password">Новый пароль</span>
+                            <input name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+                        </label>
+                        <label><span data-en="Confirm new password">Повторите новый пароль</span>
+                            <input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+                        </label>
+                        <button class="account-action account-action-primary" type="submit" data-en="Save password">Сохранить пароль</button>
+                        <p id="change-password-message" role="status"></p>
+                    </form>
+                </details>
+            </section>
+
+        </div>
+    </div>
+
+    <section class="profile-card profile-deleted" id="account-deleted" hidden>
+        <p role="status" data-en="Your RobGear account has been deleted.">Ваш аккаунт RobGear удалён.</p>
+        <a class="account-action account-action-primary" href="/" data-en="Back to home">Вернуться на главную</a>
+    </section>
+</main>
+
+<dialog class="profile-delete-dialog" id="delete-account-dialog"
+        aria-labelledby="delete-account-title" aria-describedby="delete-account-description">
+    <h2 id="delete-account-title" data-en="Delete your account?">Удалить аккаунт?</h2>
+    <p id="delete-account-description" data-en="Enter your current password to confirm permanent deletion.">Введите текущий пароль, чтобы подтвердить окончательное удаление.</p>
+    <form id="delete-account-form" class="profile-form profile-password-form" method="post">
+        <label><span data-en="Current password">Текущий пароль</span>
+            <input name="currentPassword" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="delete-account-message" role="alert"></p>
+        <div class="profile-dialog-actions">
+            <button class="account-action" id="cancel-delete-account" type="button" autofocus data-en="Cancel">Отмена</button>
+            <button class="account-action profile-danger-confirm" type="submit" data-en="Delete permanently">Удалить навсегда</button>
+        </div>
+    </form>
+</dialog>
+</body>
+</html>

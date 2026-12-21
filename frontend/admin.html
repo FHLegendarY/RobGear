@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-ru="Администрирование — Rental Software">Admin — Rental Software</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/site-language.css?v=1">
+    <script src="/js/site-language.js?v=1" defer></script>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/" class="brand">Rental Software</a>
+        <div class="links">
+            <a href="/" data-ru="Главная">Home</a>
+            <a href="/catalog.html" data-ru="Каталог">Catalog</a>
+            <a href="/admin.html" id="nav-admin" style="display:none" data-ru="Администрирование">Admin</a>
+            <span id="nav-user"></span>
+            <a href="/login.html" id="nav-login" data-ru="Войти">Login</a>
+            <a href="/login.html?mode=register" id="nav-register" data-ru="Регистрация">Register</a>
+            <a href="#" id="nav-logout" style="display:none" data-ru="Выйти">Logout</a>
+            <select class="site-language" data-language-switch aria-label="Site language"><option value="en">EN</option><option value="ru">RU</option></select>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <h1 data-ru="Администрирование · Загрузка программы">Admin — Upload software</h1>
+
+    <form id="upload-form" enctype="multipart/form-data">
+        <label><span data-ru="Название">Name</span>
+            <input type="text" name="name" required maxlength="200">
+        </label>
+        <label><span data-ru="Описание">Description</span>
+            <textarea name="description" required maxlength="2000"></textarea>
+        </label>
+        <label><span data-ru="Версия">Version</span>
+            <input type="text" name="version" required maxlength="50" value="1.0.0">
+        </label>
+        <label><span data-ru="Файл (.exe, .msi, .zip, .rar, .7z)">File (.exe, .msi, .zip, .rar, .7z)</span>
+            <input type="file" name="file" required accept=".exe,.msi,.zip,.rar,.7z">
+        </label>
+        <button type="submit" data-ru="Загрузить">Upload</button>
+        <div class="error" id="error"></div>
+        <div class="success" id="success"></div>
+    </form>
+</main>
+
+<script src="/js/api.js" defer></script>
+<script src="/js/auth.js" defer></script>
+<script src="/js/common.js" defer></script>
+<script src="/js/admin.js?v=2" defer></script>
+</body>
+</html>

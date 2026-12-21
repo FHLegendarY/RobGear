@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>RentalSoftware.Api</RootNamespace>
+    <AssemblyName>RentalSoftware.Api</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RentalSoftware.Application\RentalSoftware.Application.csproj" />
+    <ProjectReference Include="..\RentalSoftware.Infrastructure\RentalSoftware.Infrastructure.csproj" />
+    <ProjectReference Include="..\RentalSoftware.Domain\RentalSoftware.Domain.csproj" />
+  </ItemGroup>
+</Project>

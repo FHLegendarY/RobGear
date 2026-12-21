@@ -1,0 +1,26 @@
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Strict-Transport-Security "max-age=31536000"
+	}
+	@hidden path_regexp hidden (^|/)\.
+	respond @hidden 404
+
+	handle /api/* {
+		reverse_proxy api:5000
+	}
+
+	handle /downloads/* {
+		root * /srv/robgear
+		@zip path *.zip
+		header @zip Content-Disposition attachment
+		file_server
+	}
+
+	handle {
+		root * /srv/robgear
+		file_server
+	}
+}

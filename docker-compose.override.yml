@@ -1,0 +1,42 @@
+# Dev-only overrides. Auto-loaded with `docker compose up`.
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:15432:5432"
+
+  api:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Cookie__Secure: "false"
+      PasswordReset__PublicBaseUrl: ${PASSWORD_RESET_PUBLIC_URL:-http://localhost:18080}
+      PasswordReset__SmtpHost: ${SMTP_HOST:-mailpit}
+
+  nginx:
+    ports:
+      - "127.0.0.1:18080:80"
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks:
+      - rental-net
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.dev
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    ports:
+      - "127.0.0.1:15050:80"
+    depends_on:
+      - postgres
+    networks:
+      - rental-net
+
+volumes:
+  pgadmin_data:

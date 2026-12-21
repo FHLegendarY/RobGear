@@ -1,0 +1,122 @@
+* { box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    color: #222;
+    background: #f5f6f8;
+}
+
+header {
+    background: #1f2937;
+    color: #fff;
+}
+
+nav {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav .brand {
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+nav .links {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav .links a {
+    color: #d1d5db;
+    text-decoration: none;
+}
+
+nav .links a:hover { color: #fff; }
+
+main {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 0 16px;
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05);
+}
+
+h1 { margin-top: 0; }
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: .9rem;
+    color: #374151;
+}
+
+input, textarea, button {
+    font: inherit;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+}
+
+button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    padding: 10px 14px;
+}
+
+button:hover { background: #1d4ed8; }
+
+.card {
+    border: 1px solid #e5e7eb;
+    padding: 16px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.card h3 { margin: 0 0 6px 0; }
+.card .meta { color: #6b7280; font-size: .85rem; margin-bottom: 6px; }
+.card .download {
+    background: #059669;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.card .download:hover { background: #047857; }
+
+.error { color: #b91c1c; min-height: 1.2em; }
+.success { color: #065f46; min-height: 1.2em; }
+
+footer {
+    text-align: center;
+    color: #6b7280;
+    padding: 24px;
+}

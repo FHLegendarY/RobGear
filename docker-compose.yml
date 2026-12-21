@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - rental-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: src/RentalSoftware.Api/Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}"
+      Jwt__Secret: ${JWT_SECRET}
+      Jwt__Issuer: ${JWT_ISSUER}
+      Jwt__Audience: ${JWT_AUDIENCE}
+      Jwt__AccessTokenMinutes: ${JWT_ACCESS_MINUTES}
+      Jwt__RefreshTokenDays: ${JWT_REFRESH_DAYS}
+      Admin__Email: ${ADMIN_EMAIL}
+      Admin__Password: ${ADMIN_PASSWORD}
+      Cookie__Secure: ${COOKIE_SECURE}
+      Storage__Path: ${STORAGE_PATH}
+      PasswordReset__PublicBaseUrl: ${PASSWORD_RESET_PUBLIC_URL:-}
+      PasswordReset__SmtpHost: ${SMTP_HOST:-}
+      PasswordReset__SmtpPort: ${SMTP_PORT:-}
+      PasswordReset__SmtpUser: ${SMTP_USER:-}
+      PasswordReset__SmtpPassword: ${SMTP_PASSWORD:-}
+      PasswordReset__SmtpSecurity: ${SMTP_SECURITY:-StartTls}
+      PasswordReset__From: ${SMTP_FROM:-}
+    volumes:
+      - ./storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - rental-net
+    expose:
+      - "5000"
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - api
+    networks:
+      - rental-net
+    expose:
+      - "80"
+
+volumes:
+  postgres_data:
+
+networks:
+  rental-net:
+    driver: bridge

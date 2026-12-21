@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-ru="Каталог — Rental Software">Catalog — Rental Software</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/site-language.css?v=1">
+    <script src="/js/site-language.js?v=1" defer></script>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/" class="brand">Rental Software</a>
+        <div class="links">
+            <a href="/" data-ru="Главная">Home</a>
+            <a href="/catalog.html" data-ru="Каталог">Catalog</a>
+            <a href="/admin.html" id="nav-admin" style="display:none" data-ru="Администрирование">Admin</a>
+            <span id="nav-user"></span>
+            <a href="/login.html" id="nav-login" data-ru="Войти">Login</a>
+            <a href="/login.html?mode=register" id="nav-register" data-ru="Регистрация">Register</a>
+            <a href="#" id="nav-logout" style="display:none" data-ru="Выйти">Logout</a>
+            <select class="site-language" data-language-switch aria-label="Site language"><option value="en">EN</option><option value="ru">RU</option></select>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <h1 data-ru="Каталог">Catalog</h1>
+    <div id="list"><span data-ru="Загрузка…">Loading…</span></div>
+    <div id="error" class="error"></div>
+</main>
+
+<script src="/js/api.js" defer></script>
+<script src="/js/auth.js" defer></script>
+<script src="/js/common.js?v=2" defer></script>
+<script src="/js/catalog.js?v=2" defer></script>
+</body>
+</html>
